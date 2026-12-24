@@ -1,3 +1,9 @@
+/* Breathing room below the slanted banner so the toolbar and its
+   dropdowns are not crammed against the banner edge. */
+.content {
+  padding-top: 40px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

@@ -94,7 +94,7 @@ export default function IdeasPage() {
         subtitle="Where all our great things begin"
       />
 
-      <div className="container">
+      <div className={`container ${styles.content}`}>
         <Toolbar
           from={meta?.from ?? null}
           to={meta?.to ?? null}
