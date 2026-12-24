@@ -1,33 +1,37 @@
+"use client";
+
+import { useState } from "react";
 import { Idea } from "@/lib/types";
 import { formatPublishedDate } from "@/lib/format";
 import styles from "./PostCard.module.css";
 
-const FALLBACK_IMAGE =
-  "data:image/svg+xml;charset=utf-8," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#e6e6e6"/></svg>'
-  );
-
-function pickImage(idea: Idea): string {
-  return (
-    idea.medium_image?.[0]?.url ||
-    idea.small_image?.[0]?.url ||
-    FALLBACK_IMAGE
-  );
+function pickImage(idea: Idea): string | null {
+  return idea.medium_image?.[0]?.url || idea.small_image?.[0]?.url || null;
 }
 
 export default function PostCard({ idea }: { idea: Idea }) {
+  const src = pickImage(idea);
+  const [failed, setFailed] = useState(false);
+
   return (
     <article className={styles.card}>
       <div className={styles.thumb}>
-        {/* Native lazy loading keeps off-screen thumbnails from loading. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={pickImage(idea)}
-          alt={idea.title}
-          loading="lazy"
-          decoding="async"
-        />
+        {src && !failed ? (
+          // Native lazy loading keeps off-screen thumbnails from loading.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={idea.title}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          // Shown when the upstream image host refuses the request (it
+          // returns 403 to all external clients), keeping the card tidy.
+          <div className={styles.placeholder} aria-hidden="true" />
+        )}
       </div>
       <div className={styles.body}>
         <p className={styles.date}>{formatPublishedDate(idea.published_at)}</p>

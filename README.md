@@ -20,6 +20,15 @@ A list page built with **Next.js (App Router) + TypeScript**.
 4. **API** — the Suitmedia API is proxied through a same-origin Next.js route
    handler (`/api/ideas`) to avoid CORS and the upstream 405.
 
+## Note on thumbnails
+
+The API returns image URLs on `assets.suitdev.com`, but that host responds
+`403 Forbidden` to every external client (verified from a browser, a server-side
+fetch, and multiple networks/regions) — the block is IP/CDN based, so a
+server-side image proxy is refused too. Each card requests the real image and,
+if it is refused, falls back to a clean grey placeholder while keeping a
+consistent aspect ratio. The data (titles, dates, ordering) loads correctly.
+
 ## Getting started
 
 ```bash
